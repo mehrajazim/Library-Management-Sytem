@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from enum import Enum
 from typing import List
+from transaction import Transaction
 
 class MemberType(Enum):
     STUDENT: str = "student"
@@ -31,7 +32,7 @@ class Member(ABC):
     def phone(self) -> str:
         return self._phone
     @property
-    def borrowed_books(self) -> List["Transaction"]:
+    def borrowed_books(self) -> List[Transaction]:
         return self._borrowed_books
     
     @property
