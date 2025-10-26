@@ -3,9 +3,9 @@ from enum import Enum
 from typing import List
 
 class MemberType(Enum):
-    Student: str = "student"
-    Faculty: str = "faculty"
-    Regular: str = "regular"
+    STUDENT: str = "student"
+    FACULTY: str = "faculty"
+    REGULAR: str = "regular"
     
 class Member(ABC):
     def __init__(self, member_id: str, name: str, email: str, phone: str)->None:
@@ -78,7 +78,7 @@ class StudentMember(Member):
         return 14
     
     def get_member_type(self) -> MemberType:
-        return MemberType.Student
+        return MemberType.STUDENT
     
 class FacultyMember(Member):
     def get_max_books(self) -> int:
@@ -88,7 +88,7 @@ class FacultyMember(Member):
         return 60
     
     def get_member_type(self) -> MemberType:
-        return MemberType.Faculty
+        return MemberType.FACULTY
     
 class RegularMember(Member):
     def get_max_books(self) -> int:
@@ -98,4 +98,4 @@ class RegularMember(Member):
         return 30
     
     def get_member_type(self) -> MemberType:
-        return MemberType.Regular
+        return MemberType.REGULAR
